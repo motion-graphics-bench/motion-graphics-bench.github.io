@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: white; }
+body { display: grid; place-items: center; }
+body > svg { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 500" width="500" height="500" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;"><defs><clipPath id="__lottie_element_2"><rect width="500" height="500" x="0" y="0"></rect></clipPath></defs><g clip-path="url(#__lottie_element_2)"><g id="capa-de-formas-1" transform="matrix(1.051550030708313,0,0,1.051550030708313,250,245.8968963623047)" opacity="1" style="display: block;"><g id="capa-de-formas-1-elipse-1" opacity="1" transform="matrix(1,0,0,1,0,4)"><path stroke-linecap="butt" stroke-linejoin="miter" fill-opacity="0" stroke-miterlimit="4" stroke="rgb(207,10,44)" stroke-opacity="1" stroke-width="25" d=" M0,-194.5 C107.34455108642578,-194.5 194.5,-107.34455108642578 194.5,0 C194.5,107.34455108642578 107.34455108642578,194.5 0,194.5 C-107.34455108642578,194.5 -194.5,107.34455108642578 -194.5,0 C-194.5,-107.34455108642578 -107.34455108642578,-194.5 0,-194.5z"></path></g></g></g></svg>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/EasePack.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MotionPathHelper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MorphSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/CustomBounce.min.js"></script>
+<script id="model-plugin-registration">
+gsap.registerPlugin(
+  MotionPathPlugin, SlowMo, RoughEase, ExpoScaleEase, MotionPathHelper,
+  DrawSVGPlugin, MorphSVGPlugin, CustomEase, CustomBounce
+);
+</script>
+<script>
+const root = document.querySelector("svg");
+const tl = gsap.timeline();
+
+const ring = root.querySelector("#capa-de-formas-1-elipse-1 path");
+
+const RED = "rgb(207,10,44)";
+const YELLOW = "#FFD700";
+const TEAL_DARK = "#006666";
+const TEAL_LIGHT = "#40E0D0";
+const AQUA = "#00FFFF";
+
+const R = 194.5;
+const K = 107.34455108642578 / R;
+const FULL_D = "M0,-194.5 C107.34455108642578,-194.5 194.5,-107.34455108642578 194.5,0 C194.5,107.34455108642578 107.34455108642578,194.5 0,194.5 C-107.34455108642578,194.5 -194.5,107.34455108642578 -194.5,0 C-194.5,-107.34455108642578 -107.34455108642578,-194.5 0,-194.5z";
+
+function circleD(r) {
+  const k = K * r;
+  return "M0," + (-r) + " C" + k + "," + (-r) + " " + r + "," + (-k) + " " + r + ",0 C" + r + "," + k + " " + k + "," + r + " 0," + r + " C" + (-k) + "," + r + " " + (-r) + "," + k + " " + (-r) + ",0 C" + (-r) + "," + (-k) + " " + (-k) + "," + (-r) + " 0," + (-r) + "z";
+}
+
+const HALF_D = circleD(R * 0.5);
+const EIGHTY_D = circleD(R * 0.8);
+const QUARTER_D = circleD(R * 0.25);
+const TWO_THIRDS_D = circleD(R * (2 / 3));
+
+// "start as the full-size red ring in the provided SVG"
+tl.set(ring, { attr: { d: FULL_D }, stroke: RED }, 0);
+
+// "shrink ... to a centered ring about one half of that diameter"
+tl.to(ring, { attr: { d: HALF_D }, duration: 0.5, ease: "power2.inOut" }, 0);
+// "briefly hold while gradually blending the stroke color to yellow"
+tl.to(ring, { stroke: YELLOW, duration: 0.5, ease: "none" }, 0.5);
+
+// "expand ... to a ring about four fifths of that diameter"
+tl.to(ring, { attr: { d: EIGHTY_D }, duration: 0.5, ease: "power2.inOut" }, 1.0);
+// "gradually blending the stroke color to dark teal"
+tl.to(ring, { stroke: TEAL_DARK, duration: 0.5, ease: "none" }, 1.5);
+
+// "shrink ... to a centered ring about one quarter of that diameter"
+tl.to(ring, { attr: { d: QUARTER_D }, duration: 0.5, ease: "power2.inOut" }, 2.0);
+// "gradually blending the stroke color to lighter teal"
+tl.to(ring, { stroke: TEAL_LIGHT, duration: 0.5, ease: "none" }, 2.5);
+
+// "expand ... back to its size in the provided SVG"
+tl.to(ring, { attr: { d: FULL_D }, duration: 0.5, ease: "power2.inOut" }, 3.0);
+// "gradually blending the stroke color to bright aqua"
+tl.to(ring, { stroke: AQUA, duration: 0.5, ease: "none" }, 3.5);
+
+// "shrink ... to a ring about two thirds of that diameter"
+tl.to(ring, { attr: { d: TWO_THIRDS_D }, duration: 0.5, ease: "power2.inOut" }, 4.0);
+// "gradually blending the stroke color to yellow"
+tl.to(ring, { stroke: YELLOW, duration: 0.5, ease: "none" }, 4.5);
+
+// "expand ... to the full diameter ... blending the stroke color back to red"
+tl.to(ring, { attr: { d: FULL_D }, duration: 0.5, ease: "power2.inOut" }, 5.0);
+tl.to(ring, { stroke: RED, duration: 0.5, ease: "none" }, 5.5);
+if (typeof tl !== "undefined" && tl && typeof tl.repeat === "function") {
+  tl.repeat(-1).play(0);
+}
+(() => {
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const updateMotion = () => {
+    if (preference.matches) gsap.globalTimeline.pause(0);
+    else gsap.globalTimeline.resume();
+  };
+  preference.addEventListener("change", updateMotion);
+  updateMotion();
+})();
+</script>
+</body>
+</html>

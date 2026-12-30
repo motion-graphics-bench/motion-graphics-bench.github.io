@@ -1,0 +1,101 @@
+<div class="row justify-content-center mt-5">
+    <div class="col-10 col-lg-7">
+        <h4 class="rubik mb-4">Example model outputs</h4>
+        <div class="row">
+            {% assign approved_outputs = include.example.outputs | where: "label", "approved" %}
+            {% if approved_outputs.size == 0 %}
+            {% assign spacer_output = include.example.outputs | first %}
+            <div class="col-12 col-lg-6 mb-5 missing-approved-example">
+                <p class="mb-1 example-label invisible" aria-hidden="true">
+                    Human-{{ spacer_output.human_label }}
+                </p>
+                <h5 class="rubik mb-1 invisible" aria-hidden="true">{{ spacer_output.model }}</h5>
+                <p class="small text-muted mb-3 invisible" aria-hidden="true">
+                    Reasoning effort: {{ spacer_output.reasoning_effort }}
+                </p>
+                <div class="model-example-frame d-flex align-items-center">
+                    <p class="small rubik line-spacing text-muted mb-0 p-3">
+                        For this instance, annotators approved no model-generated animations in our annotation batches as matching the prompt.
+                        {% if include.instance.iconscout_url %}
+                        <a
+                            href="{{ include.instance.iconscout_url }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        ><u>The source Lottie animation</u></a>
+                        {% else %}
+                        The source Lottie animation
+                        {% endif %}
+                        serves as an example animation that fully matches the prompt.
+                    </p>
+                </div>
+            </div>
+            {% endif %}
+            {% for output in include.example.outputs %}
+            <article class="col-12 col-lg-6 mb-5 model-example">
+                <p class="mb-1 example-label example-label-{{ output.label }}">
+                    Human-{{ output.human_label }}
+                </p>
+                <h5 class="rubik mb-1">{{ output.model }}</h5>
+                <p class="small text-muted mb-3">
+                    Reasoning effort: {{ output.reasoning_effort }}
+                </p>
+
+                <div class="model-example-frame model-example-frame-{{ output.label }}">
+                    <iframe
+                        src="{{ output.animation | relative_url }}"
+                        title="{{ output.model }} human-{{ output.human_label }} animation"
+                        width="{{ include.instance.width }}"
+                        height="{{ include.instance.height }}"
+                        loading="lazy"
+                        sandbox="allow-scripts"
+                        referrerpolicy="no-referrer"
+                    ></iframe>
+                </div>
+
+                {% if output.checks %}
+                <h5 class="rubik mt-4 mb-3">
+                    Verification report:
+                    <span class="check-pass">{{ output.passed_checks }} passed</span> ·
+                    {% if output.failed_checks > 0 %}
+                    <span class="verification-fail-count">{{ output.failed_checks }} failed</span>
+                    {% else %}
+                    {{ output.failed_checks }} failed
+                    {% endif %}
+                </h5>
+
+                <div class="table-responsive">
+                    <table class="table table-sm model-checks">
+                        <thead>
+                            <tr>
+                                <th scope="col">Result</th>
+                                <th scope="col">Check</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for check in output.checks %}
+                            <tr{% unless check.passed %} class="failed-check"{% endunless %}>
+                                <td>
+                                    <span class="{% if check.passed %}check-pass{% else %}check-fail{% endif %}">
+                                        {% if check.passed %}PASS{% else %}FAIL{% endif %}
+                                    </span>
+                                </td>
+                                <td>
+                                    <code>{{ check.name | escape }}</code>
+                                    {% if check.detail %}
+                                    <p>{{ check.detail | escape }}</p>
+                                    {% endif %}
+                                    {% if check.error != empty %}
+                                    <pre>{{ check.error | escape }}</pre>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+</div>

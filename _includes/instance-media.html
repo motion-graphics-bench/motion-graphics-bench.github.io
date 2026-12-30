@@ -1,0 +1,21 @@
+<div class="col-12 col-lg-6">
+    <h5 class="rubik mb-3">{{ include.title }}</h5>
+    <div class="mt-0 mb-0">
+        <div
+            class="instance-page-media"
+            style="aspect-ratio: {{ include.aspect_ratio }};"
+        >
+            <img class="img-fluid" src="{{ include.img | relative_url }}" alt="{{ include.alt }}">
+        </div>
+        {% if include.external_url %}
+        <p class="small rubik mt-2 mb-0">
+            View source Lottie animation
+            <a
+                href="{{ include.external_url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+            ><u>here</u></a>
+        </p>
+        {% endif %}
+    </div>
+</div>

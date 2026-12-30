@@ -1,0 +1,26 @@
+title: MotionGraphicsBench
+description: A benchmark for adding requested motion to existing vector graphics.
+url: "https://motion-graphics-bench.github.io"
+baseurl: ""
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      css:
+        - benchmark
+      js:
+        - gallery
+
+strict_front_matter: true
+
+exclude:
+  - .docs
+  - .plans
+  - scripts
+  - AGENTS.md
+  - .github
+  - .bundle
+  - vendor
+  - Gemfile
+  - Gemfile.lock

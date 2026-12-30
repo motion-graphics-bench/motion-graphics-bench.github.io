@@ -1,0 +1,79 @@
+{% assign failure = include.case %}
+{% assign canvas_dimensions = failure.canvas_aspect | split: " / " %}
+{% assign human_decision = "Reject" %}
+{% if failure.human_label == "approved" %}
+{% assign human_decision = "Approve" %}
+{% endif %}
+<div
+    id="vlm-judge-failure-cases"
+    class="row justify-content-center"
+>
+    <div class="col-10 col-lg-7 rubik">
+        <h4 class="rubik mb-4">VLM judge failure example</h4>
+
+        <div class="row">
+            <article class="col-12 col-lg-6 mb-4">
+                <p class="mb-1 example-label example-label-{{ failure.human_label }}">
+                    Human-{{ failure.human_label }}
+                </p>
+                <h5 class="rubik mb-1">{{ failure.model }}</h5>
+                <p class="small text-muted mb-3">
+                    Reasoning effort: {{ failure.reasoning_effort }}
+                </p>
+
+                <div
+                    class="model-example-frame model-example-frame-{{ failure.human_label }}"
+                    style="aspect-ratio: {{ failure.canvas_aspect }}"
+                >
+                    <iframe
+                        src="{{ failure.animation | relative_url }}"
+                        title="{{ failure.model }} evaluated output for {{ include.instance.name }}"
+                        width="{{ canvas_dimensions.first }}"
+                        height="{{ canvas_dimensions.last }}"
+                        loading="lazy"
+                        sandbox="allow-scripts"
+                        referrerpolicy="no-referrer"
+                    ></iframe>
+                </div>
+
+                {% if failure.comment and failure.comment != empty %}
+                <p class="mt-3 mb-0">
+                    <span class="small text-muted">{{ failure.comment_label }}</span><br>
+                    {{ failure.comment }}
+                </p>
+                {% endif %}
+            </article>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-sm vlm-judge-results">
+                <thead>
+                    <tr>
+                        <th scope="col" class="pl-0 pr-3">VLM judge</th>
+                        <th scope="col" class="pl-2 pr-3">Decision</th>
+                        <th scope="col" class="pl-2 pr-3">Matches human</th>
+                        <th scope="col" class="pl-2 pr-0">VLM judge response excerpt</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for judge in failure.judges %}
+                    <tr>
+                        <th scope="row" class="pl-0 pr-3">{{ judge.model }}</th>
+                        <td class="pl-2 pr-3">
+                            {{ judge.decision }}
+                        </td>
+                        <td class="pl-2 pr-3">
+                            {% if judge.decision == human_decision %}
+                            <span class="check-pass">Yes</span>
+                            {% else %}
+                            <span class="check-fail">No</span>
+                            {% endif %}
+                        </td>
+                        <td class="pl-2 pr-0"><q>{{ judge.excerpt | escape }}</q></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

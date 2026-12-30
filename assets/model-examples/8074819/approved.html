@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: white; }
+body { display: grid; place-items: center; }
+body > svg { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" width="200" height="200" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;"><defs><clipPath id="__lottie_element_144"><rect width="200" height="200" x="0" y="0"></rect></clipPath></defs><g clip-path="url(#__lottie_element_144)"><g id="g" transform="matrix(3,0,0,3,94.1050033569336,108.61299896240234)" opacity="1" style="display: block;"><g id="g-group-3" opacity="1" transform="matrix(1,0,0,1,0,0)"><g id="g-group-3-group-1" opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="2" d=" M-4.034999847412109,12.128999710083008 C-4.034999847412109,12.128999710083008 -0.03500000014901161,12.128999710083008 -0.03500000014901161,12.128999710083008 C-0.03500000014901161,12.128999710083008 -0.03500000014901161,0.9089999794960022 -0.03500000014901161,0.9089999794960022 C-7.485000133514404,-0.7710000276565552 -10.03499984741211,-8.76099967956543 -10.03499984741211,-14.871000289916992 C-10.03499984741211,-14.871000289916992 13.96500015258789,-14.871000289916992 13.96500015258789,-14.871000289916992 C13.96500015258789,-8.76099967956543 11.414999961853027,-0.7710000276565552 3.9649999141693115,0.9089999794960022 C3.9649999141693115,0.9089999794960022 3.9649999141693115,12.128999710083008 3.9649999141693115,12.128999710083008 C3.9649999141693115,12.128999710083008 7.965000152587891,12.128999710083008 7.965000152587891,12.128999710083008"></path></g></g></g><g id="s" transform="matrix(3,0,0,3,94.1050033569336,108.61299896240234)" opacity="1" style="display: block;"><g id="s-group-2" opacity="1" transform="matrix(1,0,0,1,0,0)"><g id="s-group-2-group-1" opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="2" d=" M24.96500015258789,-2.871000051498413 C24.96500015258789,9.831999778747559 14.668000221252441,20.128999710083008 1.965000033378601,20.128999710083008 C-10.73799991607666,20.128999710083008 -21.03499984741211,9.831999778747559 -21.03499984741211,-2.871000051498413 C-21.03499984741211,-15.574000358581543 -10.73799991607666,-25.871000289916992 1.965000033378601,-25.871000289916992 C14.668000221252441,-25.871000289916992 24.96500015258789,-15.574000358581543 24.96500015258789,-2.871000051498413z"></path></g></g></g><g id="lie" transform="matrix(3,0,0,3,94.1050033569336,108.61299896240234)" opacity="1" style="display: block;"><g id="lie-group-1" opacity="1" transform="matrix(1,0,0,1,0,0)"><path stroke-linecap="round" stroke-linejoin="round" fill-opacity="0" stroke="rgb(0,0,0)" stroke-opacity="1" stroke-width="2" d=" M18.229000091552734,-19.135000228881836 C18.229000091552734,-19.135000228881836 -14.29800033569336,13.392000198364258 -14.29800033569336,13.392000198364258"></path></g></g></g></svg>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/EasePack.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MotionPathHelper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MorphSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/CustomBounce.min.js"></script>
+<script id="model-plugin-registration">
+gsap.registerPlugin(
+  MotionPathPlugin, SlowMo, RoughEase, ExpoScaleEase, MotionPathHelper,
+  DrawSVGPlugin, MorphSVGPlugin, CustomEase, CustomBounce
+);
+</script>
+<script>
+const root = document.querySelector("svg");
+const glass = root.querySelector("#g");
+const slash = root.querySelector("#lie path");
+
+const tl = gsap.timeline();
+
+tl.set(glass, {
+  x: "+=0",
+  y: "+=0",
+  rotation: 0,
+  svgOrigin: "100 145"
+}, 0);
+
+tl.set(slash, {
+  drawSVG: "0% 0%"
+}, 0);
+
+tl.to(glass, {
+  y: "-=6",
+  duration: 0.14,
+  ease: "power2.out"
+}, 0);
+
+tl.to(glass, {
+  rotation: 10,
+  duration: 0.13,
+  ease: "power2.out"
+}, 0.14);
+
+tl.to(glass, {
+  rotation: -8,
+  duration: 0.15,
+  ease: "power2.inOut"
+}, 0.27);
+
+tl.to(glass, {
+  rotation: 3,
+  duration: 0.11,
+  ease: "power2.out"
+}, 0.42);
+
+tl.to(glass, {
+  rotation: 0,
+  duration: 0.14,
+  ease: "power2.inOut"
+}, 0.53);
+
+tl.to(glass, {
+  y: "+=6",
+  duration: 0.15,
+  ease: "power2.in"
+}, 0.67);
+
+tl.to(slash, {
+  drawSVG: "0% 100%",
+  duration: 0.31,
+  ease: "power1.inOut"
+}, 0.89);
+if (typeof tl !== "undefined" && tl && typeof tl.repeat === "function") {
+  tl.repeat(-1).play(0);
+}
+(() => {
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const updateMotion = () => {
+    if (preference.matches) gsap.globalTimeline.pause(0);
+    else gsap.globalTimeline.resume();
+  };
+  preference.addEventListener("change", updateMotion);
+  updateMotion();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+/.docs/
+/.plans/
+/scripts/
+/AGENTS.md
+/.vscode/
+/.playwright-mcp/
+/_site/
+/.jekyll-cache/
+/.sass-cache/
+/.bundle/
+/vendor/
+.DS_Store

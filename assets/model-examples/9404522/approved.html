@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: white; }
+body { display: grid; place-items: center; }
+body > svg { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 300" width="600" height="300" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;"><defs><clipPath id="__lottie_element_341"><rect width="600" height="300" x="0" y="0"></rect></clipPath></defs><g clip-path="url(#__lottie_element_341)"><g id="square-1" transform="matrix(-1,0,0,-1,210,90)" opacity="1" style="display: block;"><g id="square-1-rectangle-1" opacity="1" transform="matrix(1,0,0,1,0,0)"><path fill="rgb(239,71,111)" fill-opacity="1" d=" M25,-25 C25,-25 25,25 25,25 C25,25 -25,25 -25,25 C-25,25 -25,-25 -25,-25 C-25,-25 25,-25 25,-25z"></path></g></g><g id="square-2" transform="matrix(-1,0,0,-1,210,150)" opacity="1" style="display: block;"><g id="square-2-rectangle-1" opacity="1" transform="matrix(1,0,0,1,0,0)"><path fill="rgb(255,209,102)" fill-opacity="1" d=" M25,-25 C25,-25 25,25 25,25 C25,25 -25,25 -25,25 C-25,25 -25,-25 -25,-25 C-25,-25 25,-25 25,-25z"></path></g></g><g id="square-3" transform="matrix(-1,0,0,-1,270,150)" opacity="1" style="display: block;"><g id="square-3-rectangle-1" opacity="1" transform="matrix(1,0,0,1,0,0)"><path fill="rgb(6,214,160)" fill-opacity="1" d=" M25,-25 C25,-25 25,25 25,25 C25,25 -25,25 -25,25 C-25,25 -25,-25 -25,-25 C-25,-25 25,-25 25,-25z"></path></g></g><g id="square-4" transform="matrix(-1,0,0,-1,330,150)" opacity="1" style="display: block;"><g id="square-4-rectangle-1" opacity="1" transform="matrix(1,0,0,1,0,0)"><path fill="rgb(17,138,178)" fill-opacity="1" d=" M25,-25 C25,-25 25,25 25,25 C25,25 -25,25 -25,25 C-25,25 -25,-25 -25,-25 C-25,-25 25,-25 25,-25z"></path></g></g><g id="square-5" transform="matrix(-1,0,0,-1,390,150)" opacity="1" style="display: block;"><g id="square-5-rectangle-1" opacity="1" transform="matrix(1,0,0,1,0,0)"><path fill="rgb(7,59,76)" fill-opacity="1" d=" M25,-25 C25,-25 25,25 25,25 C25,25 -25,25 -25,25 C-25,25 -25,-25 -25,-25 C-25,-25 25,-25 25,-25z"></path></g></g></g></svg>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/EasePack.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MotionPathHelper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MorphSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/CustomBounce.min.js"></script>
+<script id="model-plugin-registration">
+gsap.registerPlugin(
+  MotionPathPlugin, SlowMo, RoughEase, ExpoScaleEase, MotionPathHelper,
+  DrawSVGPlugin, MorphSVGPlugin, CustomEase, CustomBounce
+);
+</script>
+<script>
+const root = document.querySelector("svg");
+const pink = root.querySelector("#square-1");
+const yellow = root.querySelector("#square-2");
+const green = root.querySelector("#square-3");
+const blue = root.querySelector("#square-4");
+const dark = root.querySelector("#square-5");
+
+const x1 = 210;
+const x2 = 270;
+const x3 = 330;
+const x4 = 390;
+const above = 90;
+const row = 150;
+const below = 210;
+const total = 6.03333333333;
+const leg = total / 24;
+const unit = leg * 2;
+const ease = "power2.inOut";
+const pose = (x, y) => `matrix(-1,0,0,-1,${x},${y})`;
+const phase = i => i * unit;
+
+const tl = gsap.timeline();
+
+tl.set(pink, { attr: { transform: pose(x1, above) } }, 0);
+tl.set(yellow, { attr: { transform: pose(x1, row) } }, 0);
+tl.set(green, { attr: { transform: pose(x2, row) } }, 0);
+tl.set(blue, { attr: { transform: pose(x3, row) } }, 0);
+tl.set(dark, { attr: { transform: pose(x4, row) } }, 0);
+
+tl.to(pink, { duration: leg, ease, attr: { transform: pose(x1, row) } }, phase(0));
+tl.to(yellow, { duration: leg, ease, attr: { transform: pose(x1, below) } }, phase(0));
+tl.to(yellow, { duration: leg, ease, attr: { transform: pose(x2, below) } }, phase(0) + leg);
+
+tl.to(yellow, { duration: leg, ease, attr: { transform: pose(x2, row) } }, phase(1));
+tl.to(green, { duration: leg, ease, attr: { transform: pose(x2, above) } }, phase(1));
+tl.to(green, { duration: leg, ease, attr: { transform: pose(x3, above) } }, phase(1) + leg);
+
+tl.to(green, { duration: leg, ease, attr: { transform: pose(x3, row) } }, phase(2));
+tl.to(blue, { duration: leg, ease, attr: { transform: pose(x3, below) } }, phase(2));
+tl.to(blue, { duration: leg, ease, attr: { transform: pose(x4, below) } }, phase(2) + leg);
+
+tl.to(blue, { duration: leg, ease, attr: { transform: pose(x4, row) } }, phase(3));
+tl.to(dark, { duration: leg, ease, attr: { transform: pose(x4, above) } }, phase(3));
+tl.to(dark, { duration: leg, ease, attr: { transform: pose(x3, above) } }, phase(3) + leg);
+
+tl.to(dark, { duration: leg, ease, attr: { transform: pose(x3, row) } }, phase(4));
+tl.to(green, { duration: leg, ease, attr: { transform: pose(x3, below) } }, phase(4));
+tl.to(green, { duration: leg, ease, attr: { transform: pose(x2, below) } }, phase(4) + leg);
+
+tl.to(green, { duration: leg, ease, attr: { transform: pose(x2, row) } }, phase(5));
+tl.to(yellow, { duration: leg, ease, attr: { transform: pose(x2, above) } }, phase(5));
+tl.to(yellow, { duration: leg, ease, attr: { transform: pose(x1, above) } }, phase(5) + leg);
+
+tl.to(yellow, { duration: leg, ease, attr: { transform: pose(x1, row) } }, phase(6));
+tl.to(pink, { duration: leg, ease, attr: { transform: pose(x1, below) } }, phase(6));
+tl.to(pink, { duration: leg, ease, attr: { transform: pose(x2, below) } }, phase(6) + leg);
+
+tl.to(pink, { duration: leg, ease, attr: { transform: pose(x2, row) } }, phase(7));
+tl.to(green, { duration: leg, ease, attr: { transform: pose(x2, above) } }, phase(7));
+tl.to(green, { duration: leg, ease, attr: { transform: pose(x3, above) } }, phase(7) + leg);
+
+tl.to(green, { duration: leg, ease, attr: { transform: pose(x3, row) } }, phase(8));
+tl.to(dark, { duration: leg, ease, attr: { transform: pose(x3, below) } }, phase(8));
+tl.to(dark, { duration: leg, ease, attr: { transform: pose(x4, below) } }, phase(8) + leg);
+
+tl.to(dark, { duration: leg, ease, attr: { transform: pose(x4, row) } }, phase(9));
+tl.to(blue, { duration: leg, ease, attr: { transform: pose(x4, above) } }, phase(9));
+tl.to(blue, { duration: leg, ease, attr: { transform: pose(x3, above) } }, phase(9) + leg);
+
+tl.to(blue, { duration: leg, ease, attr: { transform: pose(x3, row) } }, phase(10));
+tl.to(green, { duration: leg, ease, attr: { transform: pose(x3, below) } }, phase(10));
+tl.to(green, { duration: leg, ease, attr: { transform: pose(x2, below) } }, phase(10) + leg);
+
+tl.to(green, { duration: leg, ease, attr: { transform: pose(x2, row) } }, phase(11));
+tl.to(pink, { duration: leg, ease, attr: { transform: pose(x2, above) } }, phase(11));
+tl.to(pink, { duration: leg, ease, attr: { transform: pose(x1, above) } }, phase(11) + leg);
+if (typeof tl !== "undefined" && tl && typeof tl.repeat === "function") {
+  tl.repeat(-1).play(0);
+}
+(() => {
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const updateMotion = () => {
+    if (preference.matches) gsap.globalTimeline.pause(0);
+    else gsap.globalTimeline.resume();
+  };
+  preference.addEventListener("change", updateMotion);
+  updateMotion();
+})();
+</script>
+</body>
+</html>

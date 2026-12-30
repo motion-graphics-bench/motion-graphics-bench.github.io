@@ -1,0 +1,22 @@
+motion-graphics-bench:
+    title: >
+      MotionGraphicsBench: Evaluating Motion Graphics Generation with Programmatic Verification
+    authors:
+      - Jiaju Ma*
+      - Ashvini Kumar Jindal*
+      - Chuhua Wang
+      - Sumithra Bhakthavatsalam
+    author-links:
+      - https://majiaju.io/
+      - "None"
+      - "None"
+      - "None"
+    author-institution:
+      - [1, 2]
+      - 2
+      - [2]
+      - [2]
+    instituions:
+      - Stanford University
+      - Figma
+    suffix: " (*equal contribution)"

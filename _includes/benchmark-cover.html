@@ -1,0 +1,20 @@
+<div class="{{ include.outer-class }}">
+    <div class="row justify-content-center pb-3">
+        <div class="col-10 col-lg-{{ include.col-width | default: 7 }} d-block text-center">
+            <div class="benchmark-cover-shell">
+                <video
+                    class="img-fluid benchmark-cover-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="auto"
+                    poster="{{ include.cover-poster | relative_url }}"
+                    aria-label="{{ include.cover-alt }}"
+                >
+                    <source src="{{ include.cover-video | relative_url }}" type="video/mp4">
+                </video>
+            </div>
+        </div>
+    </div>
+</div>

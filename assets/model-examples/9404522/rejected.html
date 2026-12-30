@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: white; }
+body { display: grid; place-items: center; }
+body > svg { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 300" width="600" height="300" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: 100%; transform: translate3d(0px, 0px, 0px); content-visibility: visible;"><defs><clipPath id="__lottie_element_341"><rect width="600" height="300" x="0" y="0"></rect></clipPath></defs><g clip-path="url(#__lottie_element_341)"><g id="square-1" transform="matrix(-1,0,0,-1,210,90)" opacity="1" style="display: block;"><g id="square-1-rectangle-1" opacity="1" transform="matrix(1,0,0,1,0,0)"><path fill="rgb(239,71,111)" fill-opacity="1" d=" M25,-25 C25,-25 25,25 25,25 C25,25 -25,25 -25,25 C-25,25 -25,-25 -25,-25 C-25,-25 25,-25 25,-25z"></path></g></g><g id="square-2" transform="matrix(-1,0,0,-1,210,150)" opacity="1" style="display: block;"><g id="square-2-rectangle-1" opacity="1" transform="matrix(1,0,0,1,0,0)"><path fill="rgb(255,209,102)" fill-opacity="1" d=" M25,-25 C25,-25 25,25 25,25 C25,25 -25,25 -25,25 C-25,25 -25,-25 -25,-25 C-25,-25 25,-25 25,-25z"></path></g></g><g id="square-3" transform="matrix(-1,0,0,-1,270,150)" opacity="1" style="display: block;"><g id="square-3-rectangle-1" opacity="1" transform="matrix(1,0,0,1,0,0)"><path fill="rgb(6,214,160)" fill-opacity="1" d=" M25,-25 C25,-25 25,25 25,25 C25,25 -25,25 -25,25 C-25,25 -25,-25 -25,-25 C-25,-25 25,-25 25,-25z"></path></g></g><g id="square-4" transform="matrix(-1,0,0,-1,330,150)" opacity="1" style="display: block;"><g id="square-4-rectangle-1" opacity="1" transform="matrix(1,0,0,1,0,0)"><path fill="rgb(17,138,178)" fill-opacity="1" d=" M25,-25 C25,-25 25,25 25,25 C25,25 -25,25 -25,25 C-25,25 -25,-25 -25,-25 C-25,-25 25,-25 25,-25z"></path></g></g><g id="square-5" transform="matrix(-1,0,0,-1,390,150)" opacity="1" style="display: block;"><g id="square-5-rectangle-1" opacity="1" transform="matrix(1,0,0,1,0,0)"><path fill="rgb(7,59,76)" fill-opacity="1" d=" M25,-25 C25,-25 25,25 25,25 C25,25 -25,25 -25,25 C-25,25 -25,-25 -25,-25 C-25,-25 25,-25 25,-25z"></path></g></g></g></svg>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MotionPathPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/EasePack.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MotionPathHelper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/DrawSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/MorphSVGPlugin.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/CustomEase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/CustomBounce.min.js"></script>
+<script id="model-plugin-registration">
+gsap.registerPlugin(
+  MotionPathPlugin, SlowMo, RoughEase, ExpoScaleEase, MotionPathHelper,
+  DrawSVGPlugin, MorphSVGPlugin, CustomEase, CustomBounce
+);
+</script>
+<script>
+const root = document.querySelector("svg");
+const pink = root.querySelector("#square-1");
+const yellow = root.querySelector("#square-2");
+const green = root.querySelector("#square-3");
+const blue = root.querySelector("#square-4");
+const dark = root.querySelector("#square-5");
+
+const tl = gsap.timeline();
+
+const seg = 6.033 / 32;
+
+tl.set([pink, yellow, green, blue, dark], { x: 0, y: 0 }, 0);
+
+// "pink tile drops straight down into the left row slot"
+tl.to(pink, { y: 60, duration: seg, ease: "power2.inOut" }, 0);
+
+// "yellow tile detours below the row from the left slot to the second slot"
+tl.to(yellow, { y: 60, duration: seg, ease: "power2.inOut" }, 0);
+tl.to(yellow, { x: 60, duration: seg, ease: "power2.inOut" }, seg);
+tl.to(yellow, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 2);
+
+// "green tile detours above the row from the second slot to the third slot"
+tl.to(green, { y: -60, duration: seg, ease: "power2.inOut" }, seg * 2);
+tl.to(green, { x: 60, duration: seg, ease: "power2.inOut" }, seg * 3);
+tl.to(green, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 4);
+
+// "blue tile detours below the row from the third slot to the right slot"
+tl.to(blue, { y: 60, duration: seg, ease: "power2.inOut" }, seg * 4);
+tl.to(blue, { x: 60, duration: seg, ease: "power2.inOut" }, seg * 5);
+tl.to(blue, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 6);
+
+// "dark tile detours above the row from the right slot back to the third slot"
+tl.to(dark, { y: -60, duration: seg, ease: "power2.inOut" }, seg * 6);
+tl.to(dark, { x: -60, duration: seg, ease: "power2.inOut" }, seg * 7);
+tl.to(dark, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 8);
+
+// handoff 1: "dark waits one cell above green and drops into the slot as green drops below the row toward the second slot"
+tl.to(green, { y: 60, duration: seg, ease: "power2.inOut" }, seg * 8);
+tl.to(green, { x: 0, duration: seg, ease: "power2.inOut" }, seg * 9);
+tl.to(green, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 10);
+
+// handoff 2: "green waits one cell above dark and drops into the slot as dark drops below the row toward the right slot"
+tl.to(green, { y: -60, duration: seg, ease: "power2.inOut" }, seg * 10);
+tl.to(green, { x: 60, duration: seg, ease: "power2.inOut" }, seg * 11);
+tl.to(green, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 12);
+tl.to(dark, { y: 60, duration: seg, ease: "power2.inOut" }, seg * 12);
+tl.to(dark, { x: 0, duration: seg, ease: "power2.inOut" }, seg * 13);
+tl.to(dark, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 14);
+
+// "yellow moves above the row from the second slot back to the left slot"
+tl.to(yellow, { y: -60, duration: seg, ease: "power2.inOut" }, seg * 14);
+tl.to(yellow, { x: 0, duration: seg, ease: "power2.inOut" }, seg * 15);
+tl.to(yellow, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 16);
+
+// "pink moves below the row from the left slot to the second slot"
+tl.to(pink, { y: 120, duration: seg, ease: "power2.inOut" }, seg * 16);
+tl.to(pink, { x: 60, duration: seg, ease: "power2.inOut" }, seg * 17);
+tl.to(pink, { y: 60, duration: seg, ease: "power2.inOut" }, seg * 18);
+
+// "green completes two alternations between the second and third slots using the upper path to move right twice and the lower path to move left twice"
+tl.to(green, { y: 60, duration: seg, ease: "power2.inOut" }, seg * 18);
+tl.to(green, { x: 0, duration: seg, ease: "power2.inOut" }, seg * 19);
+tl.to(green, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 20);
+tl.to(green, { y: -60, duration: seg, ease: "power2.inOut" }, seg * 20);
+tl.to(green, { x: 60, duration: seg, ease: "power2.inOut" }, seg * 21);
+tl.to(green, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 22);
+tl.to(green, { y: 60, duration: seg, ease: "power2.inOut" }, seg * 22);
+tl.to(green, { x: 0, duration: seg, ease: "power2.inOut" }, seg * 23);
+tl.to(green, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 24);
+tl.to(green, { y: -60, duration: seg, ease: "power2.inOut" }, seg * 24);
+tl.to(green, { x: 60, duration: seg, ease: "power2.inOut" }, seg * 25);
+tl.to(green, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 26);
+
+// "blue moves above the row from the right slot back to the third slot"
+tl.to(blue, { y: -60, duration: seg, ease: "power2.inOut" }, seg * 26);
+tl.to(blue, { x: 0, duration: seg, ease: "power2.inOut" }, seg * 27);
+tl.to(blue, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 28);
+
+// "dark moves below the row from the third slot to the right slot"
+tl.to(dark, { y: 60, duration: seg, ease: "power2.inOut" }, seg * 28);
+tl.to(dark, { x: 0, duration: seg, ease: "power2.inOut" }, seg * 29);
+tl.to(dark, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 30);
+
+// green vacates third slot as blue enters
+tl.to(green, { y: 60, duration: seg, ease: "power2.inOut" }, seg * 28);
+tl.to(green, { x: 0, duration: seg, ease: "power2.inOut" }, seg * 29);
+tl.to(green, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 30);
+
+// "pink tile rises from the second slot and slides left into its upper-left position"
+tl.to(pink, { y: 0, duration: seg, ease: "power2.inOut" }, seg * 30);
+tl.to(pink, { x: 0, duration: seg, ease: "power2.inOut" }, seg * 31);
+if (typeof tl !== "undefined" && tl && typeof tl.repeat === "function") {
+  tl.repeat(-1).play(0);
+}
+(() => {
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const updateMotion = () => {
+    if (preference.matches) gsap.globalTimeline.pause(0);
+    else gsap.globalTimeline.resume();
+  };
+  preference.addEventListener("change", updateMotion);
+  updateMotion();
+})();
+</script>
+</body>
+</html>

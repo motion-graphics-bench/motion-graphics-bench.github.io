@@ -1,0 +1,24 @@
+<div class="row justify-content-center mb-3">
+    <div class="col-10 col-lg-7 rubik line-spacing">
+        <p>
+            Select a benchmark instance to inspect its input static SVG, motion edit prompt, and
+            human-labeled model outputs. Covers show human-approved model outputs where collected;
+            otherwise, the input static SVG. Each displayed model output includes a verification report.
+        </p>
+
+        <div class="row justify-content-start no-gutters" id="instance-grid">
+        {% assign pinned_examples = site.data.model_examples | where: "featured", true %}
+        {% assign pinned_ids = pinned_examples | map: "item_id" %}
+        {% for example in pinned_examples %}
+        {% assign matches = site.data.instances | where: "id", example.item_id %}
+        {% assign instance = matches | first %}
+        {% include unit-instance-thumbnail.html instance=instance pinned=true %}
+        {% endfor %}
+        {% for instance in site.data.instances %}
+        {% unless pinned_ids contains instance.id %}
+        {% include unit-instance-thumbnail.html instance=instance %}
+        {% endunless %}
+        {% endfor %}
+        </div>
+    </div>
+</div>

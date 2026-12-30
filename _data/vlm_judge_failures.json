@@ -1,0 +1,128 @@
+{
+  "cases": [
+    {
+      "item_id": "11036919",
+      "model": "GPT-5.5",
+      "reasoning_effort": "extra-high",
+      "animation": "/assets/vlm-judge-failures/11036919/output.html",
+      "canvas_aspect": "1100 / 1100",
+      "human_label": "rejected",
+      "comment_label": "Human annotator's reason",
+      "comment": "The shoulder misaligns during the animation and moves upward, extending above the head.",
+      "judges": [
+        {
+          "model": "Opus 5",
+          "decision": "Approve",
+          "excerpt": "The limb pivots about the shoulder area (~x790,y390) while keeping roughly constant length: weight center traces (745,785) at 0s \u2192 (1020,665) at 1.125s \u2192 (1145,385) at 1.875s \u2192 (1125,265) at 2.58s, a shoulder-centered arc with the hand always at the limb's distal end."
+        },
+        {
+          "model": "Opus 5.5",
+          "decision": "Approve",
+          "excerpt": "The weight center follows a near-constant-radius arc (about 403 px) around a point at the shoulder (about 741,378)."
+        },
+        {
+          "model": "Astra",
+          "decision": "Approve",
+          "excerpt": "The visible arm and weight swing together about the shoulder region, retaining their length and slight elbow angle rather than curling independently."
+        },
+        {
+          "model": "Sol 6.1",
+          "decision": "Approve",
+          "excerpt": "The visible arm and attached weight swing together around the shoulder region, maintaining their shape and connection."
+        }
+      ]
+    },
+    {
+      "item_id": "9404522",
+      "model": "Sonnet 5",
+      "reasoning_effort": "extra-high",
+      "animation": "/assets/vlm-judge-failures/9404522/output.html",
+      "canvas_aspect": "600 / 300",
+      "human_label": "rejected",
+      "comment_label": "Human annotator's reason",
+      "comment": "At the start, the loader sits at a higher left position compared to the SVG.",
+      "judges": [
+        {
+          "model": "Opus 5",
+          "decision": "Approve",
+          "excerpt": "Frame at 0 s shows pink at x\u2248288-395, y\u224828-140 (one cell above the left slot) and the row below containing yellow, green, blue, dark left to right at y\u2248158-268."
+        },
+        {
+          "model": "Opus 5.5",
+          "decision": "Approve",
+          "excerpt": "In all generated frames the tile group is offset up and left by about one tile-size relative to its canvas placement in the static graphic, while arrangement and scale match. I treated this as framing rather than a motion violation."
+        },
+        {
+          "model": "Astra",
+          "decision": "Reject",
+          "excerpt": "At 0s, the relative arrangement and color order match, but the entire design is shifted up and left."
+        },
+        {
+          "model": "Sol 6.1",
+          "decision": "Approve",
+          "excerpt": "At 0s, pink is one spacing above the left slot, and the row is yellow, green, blue, dark. This matches the SVG's relative arrangement."
+        }
+      ]
+    },
+    {
+      "item_id": "11101972",
+      "model": "Sonnet 5",
+      "reasoning_effort": "extra-high",
+      "animation": "/assets/vlm-judge-failures/11101972/output.html",
+      "canvas_aspect": "500 / 500",
+      "human_label": "approved",
+      "judges": [
+        {
+          "model": "Opus 5",
+          "decision": "Approve",
+          "excerpt": "During separation the dark-red inset rectangle keeps a constant offset inside the yellow quadrant (left edge of quadrant ~230 / rect ~382 at 0s; ~183 / ~335 at 0.5s), the darker left strips stay attached to the yellow and pink quadrants, and each circular knob travels with its parent body (green knob stays on the teal piece's left edge, yellow knob hangs below the yellow body, blue knob on top of the blue body, pink knob on the pink body's right edge)."
+        },
+        {
+          "model": "Opus 5.5",
+          "decision": "Approve",
+          "excerpt": "The SVG has no separate notch geometry, so receiving pieces appear as full squares when apart."
+        },
+        {
+          "model": "Astra",
+          "decision": "Reject",
+          "excerpt": "Knobs, strips and the red inset travel with their pieces, but the receiving notches are not preserved. At 0.6\u20130.8 s, the yellow right, green bottom, red top and blue left edges are straight rather than circularly indented."
+        },
+        {
+          "model": "Sol 6.1",
+          "decision": "Reject",
+          "excerpt": "Tabs, strips, and the red inset travel with their bodies, but the receiving notches disappear. At full separation, yellow's right edge, green's bottom edge, red's top edge, and blue's left edge are straight rather than retaining their curved sockets."
+        }
+      ]
+    },
+    {
+      "item_id": "5445832",
+      "model": "Gemini 3.1 Pro",
+      "reasoning_effort": "high",
+      "animation": "/assets/vlm-judge-failures/5445832/output.html",
+      "canvas_aspect": "180 / 110",
+      "human_label": "approved",
+      "judges": [
+        {
+          "model": "Opus 5",
+          "decision": "Approve",
+          "excerpt": "At 3.103\u20133.337 s the body is level and at its original height, identical in pose to frame 0; the hubs reach their original orientation in the same final frames."
+        },
+        {
+          "model": "Opus 5.5",
+          "decision": "Reject",
+          "excerpt": "The hub marks reach their final orientation by about 2.90 s and show no visible change afterward. The body stays visibly tilted front-down through about 3.04\u20133.10 s and only becomes level at about 3.17\u20133.20 s, after the wheels have stopped."
+        },
+        {
+          "model": "Astra",
+          "decision": "Reject",
+          "excerpt": "The wheel markings are already fixed at their starting angles by about 3.003 s, while the body remains front-down. The body continues leveling afterward and reaches its starting pose around 3.270 s."
+        },
+        {
+          "model": "Sol 6.1",
+          "decision": "Approve",
+          "excerpt": "The body returns to its starting level position by approximately 3.203 seconds. Late wheel motion is too slight to establish its exact stopping time relative to that return."
+        }
+      ]
+    }
+  ]
+}

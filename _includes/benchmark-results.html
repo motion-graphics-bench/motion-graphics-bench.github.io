@@ -1,0 +1,66 @@
+{% assign figure = include.figure | relative_url %}
+<div class="row justify-content-center">
+    <div class="col-10 col-lg-7 px-0" role="group" aria-labelledby="caption-{{ include.metric }}" data-benchmark-results="{{ include.metric }}">
+        <p id="caption-{{ include.metric }}" class="mb-2 px-3">{{ include.caption }}</p>
+        <div class="mb-{{ include.bottom }}">
+            <a href="{{ figure }}" target="_blank" data-results-fallback>
+                <img class="img-fluid px-3" src="{{ figure }}" alt="{{ include.title }} chart">
+            </a>
+            <div hidden data-results-interactive>
+                <div class="d-flex align-items-stretch mb-3 px-3">
+                    <details class="benchmark-results-picker position-relative mr-2" data-results-picker>
+                        <summary class="benchmark-results-picker-summary btn btn-sm btn-light bg-white border rounded-pill d-flex align-items-center justify-content-between px-3">
+                            <span><span data-results-count></span> of <span data-results-total></span> models</span>
+                            <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                        </summary>
+                        <div class="benchmark-results-picker-menu position-absolute bg-white border rounded-lg p-2 shadow">
+                            <label for="search-{{ include.metric }}" class="sr-only">Search by model name</label>
+                            <input id="search-{{ include.metric }}" type="search" class="form-control form-control-sm mb-2"
+                                placeholder="Search by model name" data-results-search>
+                            <div class="d-flex justify-content-end mb-2">
+                                <button type="button" class="btn btn-sm btn-light bg-white border py-0 px-2 mr-1 small"
+                                    data-results-select-all>Select all</button>
+                                <button type="button" class="btn btn-sm btn-light bg-white border py-0 px-2 small"
+                                    data-results-deselect-all>Deselect all</button>
+                            </div>
+                            <div class="benchmark-results-models border rounded px-2 overflow-auto" data-results-models></div>
+                            <p class="small text-muted mt-2 mb-0" hidden data-results-no-match>No matching models.</p>
+                        </div>
+                    </details>
+                    <label class="benchmark-results-icon-button benchmark-results-filter btn btn-sm btn-light bg-white border rounded-pill d-flex align-items-center justify-content-center p-0 mb-0 mr-2 position-relative"
+                        title="Filter by model type" data-results-filter>
+                        <select data-results-access aria-label="Filter by model type">
+                            <option value="">All model types</option>
+                            <option value="open-weight">Open-weight</option>
+                            <option value="proprietary">Proprietary</option>
+                        </select>
+                        <i class="fas fa-sliders-h" aria-hidden="true"></i>
+                    </label>
+                    <button type="button" class="benchmark-results-icon-button btn btn-sm btn-light bg-white border rounded-pill d-flex align-items-center justify-content-center p-0"
+                        title="Download image" data-results-download disabled>
+                        <i class="fas fa-download" aria-hidden="true"></i>
+                        <span class="sr-only">Download image</span>
+                    </button>
+                </div>
+                <p class="small text-muted px-3" role="status" hidden data-results-download-error>Could not download the chart. Try again.</p>
+                <p class="text-muted py-3 px-3" role="status" hidden data-results-empty>No models selected.</p>
+                {% if include.metric == "pass1" %}
+                <div class="d-flex align-items-center small mb-1 px-3" data-results-chart-meta>
+                    <span class="d-flex align-items-center mr-3">
+                        <span class="benchmark-results-key benchmark-results-solid-key d-inline-block mr-2" aria-hidden="true"></span>
+                        Proprietary
+                    </span>
+                    <span class="d-flex align-items-center">
+                        <span class="benchmark-results-stripe-key d-inline-block mr-2" aria-hidden="true"></span>
+                        Open-weight
+                    </span>
+                </div>
+                {% endif %}
+                <div class="benchmark-results-scroll" role="group" aria-label="{{ include.title }} plot"
+                    {% if include.metric == "pass1" %}tabindex="0"{% endif %} data-results-scroll>
+                    <div class="benchmark-results-plot"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

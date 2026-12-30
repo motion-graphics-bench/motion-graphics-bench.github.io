@@ -1,0 +1,63 @@
+---
+layout: fisherman-project-simplified
+---
+
+{% assign matches = site.data.instances | where: "id", page.instance_id %}
+{% assign instance = matches | first %}
+{% assign example_matches = site.data.model_examples | where: "item_id", page.instance_id %}
+{% assign example = example_matches | first %}
+{% assign failure_matches = site.data.vlm_judge_failures.cases | where: "item_id", page.instance_id %}
+{% assign failure_case = failure_matches | first %}
+
+<section class="w-100 py-5 instance-page">
+    <div class="row justify-content-center mt-4">
+        <div class="col-10 col-lg-7 rubik">
+            <p id="back-to-all-instances" class="mb-5">
+                <a
+                    href="{{ '/#100-benchmark-instances' | relative_url }}"
+                    style="color: black; text-decoration: none"
+                >
+                    Back to all instances
+                </a>
+            </p>
+            {% assign padded_index = instance.index | prepend: "00" | slice: -3, 3 %}
+            <h3 class="rubik">{{ instance.name }}</h3>
+            <h5 class="rubik-light">Benchmark instance {{ padded_index }}</h5>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-4">
+        <div class="col-10 col-lg-7">
+            <div class="row">
+                {% capture input_alt %}Input static SVG for {{ instance.name }}{% endcapture %}
+                {% capture input_ratio %}{{ instance.width }} / {{ instance.height }}{% endcapture %}
+                {% include instance-media.html
+                    img=instance.input_svg
+                    alt=input_alt
+                    aspect_ratio=input_ratio
+                    title="Input static SVG"
+                    external_url=instance.iconscout_url
+                %}
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center mt-5 mb-5">
+        <div class="col-10 col-lg-7 rubik line-spacing">
+            <h5 class="rubik mb-3">Motion edit prompt</h5>
+            <p>{{ instance.motion_edit_prompt }}</p>
+        </div>
+    </div>
+
+    {% include model-example-comparison.html example=example instance=instance %}
+
+    {% if failure_case %}
+    {% include vlm-judge-failure-case.html
+        case=failure_case
+        instance=instance
+    %}
+    {% endif %}
+
+    <!-- Future: verification program -->
+    <!-- Future: verification report -->
+</section>
